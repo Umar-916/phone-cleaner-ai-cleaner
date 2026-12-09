@@ -14,3 +14,6 @@
 *.aab
 *.keystore
 *.jks
+/smartphonecleaner
+keystore.properties
+/app/release/

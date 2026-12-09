@@ -28,15 +28,15 @@
 
 # Navigation 3 keys and onboarding/remote data are serialized by name
 -keepattributes *Annotation*, InnerClasses, Signature
--keep,includedescriptorclasses class com.phonecleaner.aicleaner.**$$serializer { *; }
--keepclassmembers class com.phonecleaner.aicleaner.** {
+-keep,includedescriptorclasses class com.ar.smartphonecleaner.**$$serializer { *; }
+-keepclassmembers class com.ar.smartphonecleaner.** {
     *** Companion;
 }
--keepclasseswithmembers class com.phonecleaner.aicleaner.** {
+-keepclasseswithmembers class com.ar.smartphonecleaner.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep class com.phonecleaner.aicleaner.presentation.navigation.AppDestination { *; }
--keep class com.phonecleaner.aicleaner.presentation.navigation.AppDestination$* { *; }
--keep class com.phonecleaner.aicleaner.core.utils.onboardingFlowHelper.entity.** { *; }
--keep class com.phonecleaner.aicleaner.core.advertisement.taichi.** { *; }
--keep class com.phonecleaner.aicleaner.data.remote.** { *; }
+-keep class com.ar.smartphonecleaner.presentation.navigation.AppDestination { *; }
+-keep class com.ar.smartphonecleaner.presentation.navigation.AppDestination$* { *; }
+-keep class com.ar.smartphonecleaner.core.utils.onboardingFlowHelper.entity.** { *; }
+-keep class com.ar.smartphonecleaner.core.advertisement.taichi.** { *; }
+-keep class com.ar.smartphonecleaner.data.remote.** { *; }

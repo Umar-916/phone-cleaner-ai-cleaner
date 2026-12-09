@@ -12,7 +12,7 @@ plugins {
 }
 
 android {
-    namespace = "com.phonecleaner.aicleaner"
+    namespace = "com.ar.smartphonecleaner"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.phonecleaner.aicleaner"
+        applicationId = "com.ar.smartphonecleaner"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
