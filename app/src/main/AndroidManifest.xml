@@ -13,6 +13,9 @@
     <!-- First build: WRITE_SETTINGS removed (Battery Manager off). Restore with FIRST_BUILD = false.
     <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" /> -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <!-- First build: billing is not live and BillingUtilsIAP.setUpConnection is skipped, so the library's
+         BILLING permission is stripped. Delete this line when FIRST_BUILD = false and billing goes live. -->
+    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />
 
     <queries>
         <intent>
