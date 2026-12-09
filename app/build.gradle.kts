@@ -37,14 +37,14 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "admob_id", "ca-app-pub-3940256099942544~3347511713")
+            resValue("string", "admob_id", "ca-app-pub-5415175140022571~6507786644")
             isDebuggable = false
             manifestPlaceholders["crashlyticsCollectionEnabled"] = true
 
         }
         debug {
             isDebuggable = true
-            resValue("string", "admob_id", "ca-app-pub-3940256099942544~3347511713")
+            resValue("string", "admob_id", "ca-app-pub-5415175140022571~6507786644")
             isMinifyEnabled = false
             manifestPlaceholders["crashlyticsCollectionEnabled"] = false
         }
