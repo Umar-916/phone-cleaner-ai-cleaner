@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "500210183854",
+    "project_id": "smartphone-cleaner-a5ef7",
+    "storage_bucket": "smartphone-cleaner-a5ef7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:500210183854:android:cb7a0527cd6ad80194473f",
+        "android_client_info": {
+          "package_name": "com.ar.smartphonecleaner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh7FP2nyLQinttKKUxJanc0qTZA3mDGw8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
