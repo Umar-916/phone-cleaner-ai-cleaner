@@ -76,6 +76,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ar.smartphonecleaner.R
+import com.ar.smartphonecleaner.presentation.ui.components.AppAlertDialog
 import com.ar.smartphonecleaner.core.common.postAnalytic
 import com.ar.smartphonecleaner.domain.JunkUiState
 import com.ar.smartphonecleaner.domain.JunkViewModel
@@ -350,10 +351,7 @@ fun JunkScanView(
                                     else Brush.horizontalGradient(listOf(Color(0xFF8D3EDD), OnboardingPalette.purple))
                                 )
                                 .tapClickable("junk_scan_view_click_3") {
-                                    if (result.selected.isNotEmpty()) {
-                                        context.postAnalytic("junk_clean_confirm")
-                                        viewModel.cleanSelected()
-                                    }
+                                    if (result.selected.isNotEmpty()) confirm = true
                                 },
                             contentAlignment = Alignment.Center
                         ) {
@@ -367,6 +365,31 @@ fun JunkScanView(
                 }
             }
         }
+    }
+
+    val pending = result
+    if (confirm && pending != null) {
+        AppAlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text(stringResource(R.string.junk_confirm_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.junk_confirm_body,
+                        pending.selected.size,
+                        Formatter.formatFileSize(context, pending.selectedBytes)
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirm = false
+                    context.postAnalytic("junk_clean_confirm")
+                    viewModel.cleanSelected()
+                }) { Text(stringResource(R.string.junk_delete), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } }
+        )
     }
     }
 }
