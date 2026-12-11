@@ -82,6 +82,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.ar.smartphonecleaner.R
+import com.ar.smartphonecleaner.presentation.ui.components.AppAlertDialog
 import com.ar.smartphonecleaner.presentation.ui.components.SegmentedTabs
 import com.ar.smartphonecleaner.presentation.ui.components.AppCheckbox
 import com.ar.smartphonecleaner.presentation.ui.components.FeatureProgress
@@ -183,9 +184,30 @@ fun DuplicatesScreen(
                     } else if (data.photoGroups.isEmpty() && data.videoGroups.isEmpty()) {
                         com.ar.smartphonecleaner.presentation.ui.components.ResultEmptyState(androidx.compose.material.icons.Icons.Rounded.CheckCircle, Brand.Good, stringResource(R.string.dup_none_title), stringResource(R.string.dup_none_body), stringResource(R.string.empty_done), onBack)
                     } else {
-                        ResultView(data, viewModel) {
-                            context.postAnalytic("duplicates_delete_confirm")
-                            viewModel.deleteSelected()
+                        var confirm by rememberSaveable { mutableStateOf(false) }
+                        ResultView(data, viewModel) { confirm = true }
+                        if (confirm) {
+                            AppAlertDialog(
+                                onDismissRequest = { confirm = false },
+                                title = { Text(stringResource(R.string.dup_confirm_title)) },
+                                text = {
+                                    Text(
+                                        stringResource(
+                                            R.string.junk_confirm_body,
+                                            data.selected.size,
+                                            Formatter.formatFileSize(context, data.selectedFiles.sumOf { it.sizeBytes })
+                                        )
+                                    )
+                                },
+                                confirmButton = {
+                                    TextButton(onClick = {
+                                        confirm = false
+                                        context.postAnalytic("duplicates_delete_confirm")
+                                        viewModel.deleteSelected()
+                                    }) { Text(stringResource(R.string.junk_delete), color = MaterialTheme.colorScheme.error) }
+                                },
+                                dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } }
+                            )
                         }
                     }
                 }

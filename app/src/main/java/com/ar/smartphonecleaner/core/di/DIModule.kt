@@ -28,6 +28,7 @@ import com.ar.smartphonecleaner.domain.AiCategoryViewModel
 import com.ar.smartphonecleaner.domain.AiCleanupViewModel
 import com.ar.smartphonecleaner.domain.FileCategoryViewModel
 import com.ar.smartphonecleaner.domain.FilesViewModel
+import com.ar.smartphonecleaner.domain.StorageBrowserViewModel
 import com.ar.smartphonecleaner.domain.SettingViewModel
 import com.ar.smartphonecleaner.domain.viewmodel.BannerAdViewModel
 import com.ar.smartphonecleaner.domain.viewmodel.LanguageAdsViewModel
@@ -70,6 +71,7 @@ val viewModelModule = module {
     viewModel { PhotoCompressorViewModel(get()) }
     viewModel { FilesViewModel(get(), get()) }
     viewModel { FileCategoryViewModel(get(), get()) }
+    viewModel { StorageBrowserViewModel(get(), get()) }
     viewModel { JunkViewModel(get()) }
     viewModel { AiCleanupViewModel(get()) }
     viewModel { AiCategoryViewModel(get()) }
