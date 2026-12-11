@@ -20,6 +20,20 @@ object TaskTracker {
 
     fun markExtra(task: ExtraTask) = _extras.update { it + task }
 
+    private var hoorayShown = false
+
+    fun onHoorayShown() { hoorayShown = true }
+
+    /**
+     * A round ends when the user is back on Home after seeing the Hooray screen (or after finishing
+     * everything), so the next round offers AI, WhatsApp and Duplicates again. Extras done from Home
+     * before a round reaches Hooray stay hidden in that round.
+     */
+    fun onHomeReached() {
+        if (hoorayShown || isEverythingDone()) _extras.value = emptySet()
+        hoorayShown = false
+    }
+
     /** Main tasks that exist in this build: Process and Battery are off on the first build. */
     val enabledMain: List<MainTask> = MainTask.entries.filter {
         when (it) {
@@ -33,6 +47,9 @@ object TaskTracker {
     private val required: List<MainTask> = enabledMain.filter { it != MainTask.JUNK }.ifEmpty { listOf(MainTask.JUNK) }
 
     fun isAllMainDone(done: Set<MainTask>): Boolean = required.all { it in done }
+
+    /** Every required main task and every extra (AI, WhatsApp, Duplicates) has been finished. */
+    fun isEverythingDone(): Boolean = isAllMainDone(_done.value) && _extras.value.containsAll(ExtraTask.entries)
 
     fun completesAll(main: MainTask? = null, extra: ExtraTask? = null): Boolean {
         val m = _done.value + listOfNotNull(main)

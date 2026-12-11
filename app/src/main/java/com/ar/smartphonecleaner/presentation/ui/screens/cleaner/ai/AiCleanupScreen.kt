@@ -150,7 +150,11 @@ fun AiCleanupScreen(
 
                 AiUiState.Result -> when {
                     !revealed -> ScanLoadingView(null, true, stringResource(R.string.ai_analyzing), scanAnim) { revealed = true }
-                    groups.isEmpty() -> com.ar.smartphonecleaner.presentation.ui.components.ResultEmptyState(Icons.Rounded.CheckCircle, Brand.Good, stringResource(R.string.ai_none_title), stringResource(R.string.ai_none_body), stringResource(R.string.empty_done), onBack)
+                    groups.isEmpty() -> {
+                        // Nothing to clean also completes the task.
+                        LaunchedEffect(Unit) { com.ar.smartphonecleaner.domain.TaskTracker.markExtra(com.ar.smartphonecleaner.domain.ExtraTask.AI) }
+                        com.ar.smartphonecleaner.presentation.ui.components.ResultEmptyState(Icons.Rounded.CheckCircle, Brand.Good, stringResource(R.string.ai_none_title), stringResource(R.string.ai_none_body), stringResource(R.string.empty_done), onBack)
+                    }
                     else -> ResultView(groups, onOpenCategory, onOpenDuplicates)
                 }
 

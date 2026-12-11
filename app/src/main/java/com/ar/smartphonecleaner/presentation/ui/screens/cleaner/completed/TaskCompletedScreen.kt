@@ -62,6 +62,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ar.smartphonecleaner.R
+import com.ar.smartphonecleaner.domain.ExtraTask
 import com.ar.smartphonecleaner.domain.MainTask
 import com.ar.smartphonecleaner.domain.TaskTracker
 import com.ar.smartphonecleaner.presentation.navigation.getBannerOverlayHeight
@@ -73,7 +74,7 @@ private val semiBold = AppFonts.SemiBold
 private val medium = AppFonts.Medium
 private val bold = AppFonts.Bold
 
-enum class OtherFeature { AI, WHATSAPP, DUPLICATES }
+enum class OtherFeature(val task: ExtraTask) { AI(ExtraTask.AI), WHATSAPP(ExtraTask.WHATSAPP), DUPLICATES(ExtraTask.DUPLICATES) }
 
 private class Other(
     val feature: OtherFeature,
@@ -115,7 +116,10 @@ fun TaskCompletedScreen(
     onOpenOther: (OtherFeature) -> Unit = {}
 ) {
     val done by TaskTracker.done.collectAsState()
+    // Read once, so the cards don't reappear while this screen slides out and the round resets.
+    val extras = remember { TaskTracker.extras.value }
     val hooray = TaskTracker.isAllMainDone(done)
+    LaunchedEffect(hooray) { if (hooray) TaskTracker.onHoorayShown() }
     val remaining = if (hooray) emptyList() else suggestions.filter {
         it.task !in done && it.task in TaskTracker.enabledMain
     }
@@ -173,7 +177,7 @@ fun TaskCompletedScreen(
             }
 
             if (hooray) {
-                others.forEach { o ->
+                others.filter { it.feature.task !in extras }.forEach { o ->
                     TaskCard(
                         icon = o.icon, tint = o.tint, title = stringResource(o.title), body = stringResource(o.body),
                         badge = if (o.recommended) stringResource(R.string.task_recommended) else null,

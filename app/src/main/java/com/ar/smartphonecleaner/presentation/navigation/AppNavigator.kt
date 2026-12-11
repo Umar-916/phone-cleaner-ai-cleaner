@@ -168,10 +168,17 @@ fun AppNavigator(
         }
     }
 
+    fun goHome() {
+        while (backStack.size > 1 && backStack.lastOrNull() != AppDestination.Home) backStack.removeLastOrNull()
+        if (backStack.lastOrNull() != AppDestination.Home) { backStack.clear(); backStack.add(AppDestination.Home) }
+    }
+
     fun navigateBack() {
         backGuard.run {
             tryCatch {
                 when {
+                    // Nothing left to suggest on the screen underneath, so skip it.
+                    backStack.getOrNull(backStack.size - 2) is AppDestination.TaskCompleted && TaskTracker.isEverythingDone() -> goHome()
                     backStack.size > 1 -> backStack.removeLastOrNull()
                     backStack.lastOrNull().let { it != null && it != AppDestination.Home && it != AppDestination.Splash } -> {
                         backStack.clear()
@@ -199,11 +206,12 @@ fun AppNavigator(
             val all = TaskTracker.completesAll(main, extra)
             extra?.let { TaskTracker.markExtra(it) }
             if (all) {
-                while (backStack.size > 1 && backStack.lastOrNull() != AppDestination.Home) backStack.removeLastOrNull()
-                if (backStack.lastOrNull() != AppDestination.Home) { backStack.clear(); backStack.add(AppDestination.Home) }
+                goHome()
                 return@tryCatch
             }
             backStack.removeLastOrNull()
+            // A cleaned AI category also closes the AI Cleanup list it was opened from.
+            if (top is AppDestination.AiCategory && backStack.lastOrNull() == AppDestination.AiCleanup) backStack.removeLastOrNull()
             if (backStack.lastOrNull() is AppDestination.TaskCompleted) backStack.removeLastOrNull()
             backStack.add(AppDestination.TaskCompleted(summary))
         }
@@ -254,6 +262,7 @@ fun AppNavigator(
 
             LaunchedEffect(currentDestination) {
                 if (currentDestination == AppDestination.Home) {
+                    TaskTracker.onHomeReached()
                     OnboardingFlowHelper.onHomeScreenReached(context)
                     AppOpenAdManager.requestAdIfNeeded()
                     NativeAdManager.preloadExitNativeIfNeeded(context)

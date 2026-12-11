@@ -237,7 +237,10 @@ fun WhatsAppCleanerScreen(
                     label = stringResource(R.string.wa_scanning),
                     p = scanAnim
                 )
-                WaUiState.NotFound -> com.ar.smartphonecleaner.presentation.ui.components.ResultEmptyState(Icons.Rounded.CheckCircle, WhatsAppGreen, stringResource(R.string.wa_none_title), stringResource(R.string.wa_none_body), stringResource(R.string.empty_done), onBack)
+                WaUiState.NotFound -> {
+                    LaunchedEffect(Unit) { com.ar.smartphonecleaner.domain.TaskTracker.markExtra(com.ar.smartphonecleaner.domain.ExtraTask.WHATSAPP) }
+                    com.ar.smartphonecleaner.presentation.ui.components.ResultEmptyState(Icons.Rounded.CheckCircle, WhatsAppGreen, stringResource(R.string.wa_none_title), stringResource(R.string.wa_none_body), stringResource(R.string.empty_done), onBack)
+                }
                 is WaUiState.Result -> if (!revealed) {
                     com.ar.smartphonecleaner.presentation.ui.components.ScanLoadingView(null, true, stringResource(R.string.wa_scanning), scanAnim) { revealed = true }
                 } else ResultView(current.data, viewModel) {
